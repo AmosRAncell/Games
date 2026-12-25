@@ -2,13 +2,13 @@ from solitaire import Player, AcePile
 
 class Game:
     
-    def __init__(self,nPlayers):
+    def __init__(self, nPlayers: int) -> None:
         self.nPlayers = nPlayers
         self.players = [Player() for _ in range(self.nPlayers)]
         self.acePiles = [AcePile([]) for _ in range(4*self.nPlayers)]
         self.finished = False
     
-    def show(self):
+    def show(self) -> None:
         print('===== Aces =====')
         for acePile in self.acePiles:
             print(acePile,end=' ')
@@ -18,7 +18,7 @@ class Game:
             player.show()
             print('\n')
 
-    def play(self):
+    def play(self) -> None:
         # For 1 player only!! Haven't figured out how want to implement multiple ppl yet
         if self.nPlayers != 1:
             raise NotImplementedError('Game.play() only implemented for 1 player')

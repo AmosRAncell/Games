@@ -1,6 +1,6 @@
 class Card:
     
-    def __init__(self,val,suit):
+    def __init__(self, val: int, suit: str) -> None:
         if val < 1 or val > 13:
             print(f'value must be between 1 and 13 inclusive! You entered val = {val}')
             raise ValueError
@@ -13,5 +13,5 @@ class Card:
         if self.suit in 'HD':
             self.color = 'Red'
     
-    def __str__(self):
+    def __str__(self) -> str:
         return f'{self.val}{self.suit}'
