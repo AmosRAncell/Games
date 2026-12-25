@@ -9,6 +9,7 @@ class Deck:
             self.cards = [Card(val,suit) for val in range(1,14) for suit in 'HDCS']
             self.rng.shuffle(self.cards)
         else:
+            assert len(cards) == 52, "Custom cards must be a full deck of 52 cards"
             self.cards = cards
             print('WARNING! Deck initialized with custom cards, not shuffled')
     

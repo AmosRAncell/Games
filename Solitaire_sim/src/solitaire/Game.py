@@ -1,11 +1,13 @@
 from solitaire.Player import Player
 from solitaire.Piles import AcePile
+import numpy as np
 
 class Game:
     
-    def __init__(self, nPlayers: int) -> None:
+    def __init__(self, nPlayers: int, rngs: list[np.random.Generator]) -> None:
         self.nPlayers = nPlayers
-        self.players = [Player() for _ in range(self.nPlayers)]
+        assert len(rngs) == nPlayers, "Number of RNGs must match number of players"
+        self.players = [Player(rng) for rng in rngs]
         self.acePiles = [AcePile([]) for _ in range(4*self.nPlayers)]
         self.finished = False
     

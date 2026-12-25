@@ -52,31 +52,27 @@ def test_deck():
     drawn_cards = deck.draw(1)
     assert len(drawn_cards) == 1
     assert len(deck) == 51
-    assert drawn_cards[0].val == 1 and drawn_cards[0].suit == 'H'
+    assert drawn_cards[0] == Card(1,'H')
 
     drawn_cards = deck.draw(5)
     assert len(drawn_cards) == 5
     assert len(deck) == 46
-    assert 
-    
-    # Test draw method
-    drawn_cards = deck.draw(5)
-    assert len(drawn_cards) == 5
-    assert len(deck) == 47  # 52 - 5 = 47
-    
-    # Test draw more cards than available
-    drawn_cards = deck.draw(48)
-    assert len(drawn_cards) == 47  # Only 47 cards were left
+    assert drawn_cards[0] == Card(1,'D') and drawn_cards[1] == Card(1,'C') and drawn_cards[2] == Card(1,'S') and drawn_cards[3] == Card(2,'H') and drawn_cards[4] == Card(2,'D')
+
+    drawn_cards = deck.draw(46)
+    assert len(drawn_cards) == 46
     assert len(deck) == 0
-    
+    assert drawn_cards[-1] == Card(13,'S')
+
     # Test warning when trying to draw from empty deck
     drawn_cards = deck.draw(1)
     assert len(drawn_cards) == 0
 
+
 def testBoardPileAdding():
-    player = Player()
+    player = Player(rng=np.random.default_rng(1))
     while player.allKingsOut:
-        player = Player()
+        player = Player(rng=np.random.default_rng())
     
     # Test standard add scenarios
     pile = BoardPile([Card(5,'H'),Card(4,'C'),Card(3,'D')])
