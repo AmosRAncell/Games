@@ -4,12 +4,23 @@ import numpy as np
 
 class Game:
     
-    def __init__(self, nPlayers: int, rngs: list[np.random.Generator]) -> None:
+    def __init__(self, nPlayers: int, rngs: list[np.random.Generator], strats: list) -> None:
+        if nPlayers != 1:
+            raise NotImplementedError('Game only implemented for 1 player')
         self.nPlayers = nPlayers
         assert len(rngs) == nPlayers, "Number of RNGs must match number of players"
-        self.players = [Player(rng) for rng in rngs]
+        self.players = [Player(rng, strat) for rng, strat in zip(rngs, strats)]
         self.acePiles = [AcePile([]) for _ in range(4*self.nPlayers)]
+        # metrics to track
+        # metrics known now
+        self.avgValAtStart = sum([pile.tail().val for pile in self.players[0].board])/7
+        self.colorSpreadAtStart = sum([pile.tail().color == 'Red' for pile in self.players[0].board])/7
+        # metrics to be tracked during game
         self.finished = False
+        self.won = False
+        self.numMovesMade = 0
+        self.numMovesMadeWhenAllKingsOut = -1
+        self.numCardsMovedToAces = 0
     
     def show(self) -> None:
         print('===== Aces =====')
@@ -21,21 +32,30 @@ class Game:
             player.show()
             print('\n')
 
-    def play(self) -> None:
+    def play(self,verbose: bool = False) -> None:
         # For 1 player only!! Haven't figured out how want to implement multiple ppl yet
         if self.nPlayers != 1:
             raise NotImplementedError('Game.play() only implemented for 1 player')
         p = self.players[0]
         test = ''
         while test == '' and not self.finished:
-            test = input('')
-            self.show()
-            p.showPossibleMoves(self.acePiles)
+            if verbose:
+                test = input('')
+                self.show()
+                p.showPossibleMoves(self.acePiles)
             move = p.strat(p.possibleMoves(self.acePiles))
-            # NOTE: Idea: could have possibleMoves_* return also a moverFunc which tells how to execute the move
             if move is None:
                 self.finished = True
             else :
-                print('Move Chosen:','source',move['source'],'target',move['target'])
+                if verbose:
+                    print('Move Chosen:','source',move['source'],'target',move['target'])
                 move['moverFunc'](move['source'],move['target'])
-            print('\n\n Next Round \n\n')
+                self.numMovesMade += 1
+                if p.allKingsOut and self.numMovesMadeWhenAllKingsOut == 0:
+                    self.numMovesMadeWhenAllKingsOut = self.numMovesMade
+                if isinstance(move['target'],AcePile):
+                    self.numCardsMovedToAces += 1
+            if verbose:
+                print('\n\n Next Round \n\n')
+        self.won = self.numMovesMade == 52
+        return self.won, self.numMovesMade, self.numMovesMadeWhenAllKingsOut, self.numCardsMovedToAces
