@@ -34,7 +34,7 @@ class Game:
             move = p.strat(p.possibleMoves(self.acePiles))
             # NOTE: Idea: could have possibleMoves_* return also a moverFunc which tells how to execute the move
             if move is None:
-                self.finished = False
+                self.finished = True
             else :
                 print('Move Chosen:','source',move['source'],'target',move['target'])
                 move['moverFunc'](move['source'],move['target'])
