@@ -3,11 +3,14 @@ from solitaire.Card import Card
 
 class Deck:
     
-    _rng = np.random.default_rng(1)
-    
-    def __init__(self) -> None:
-        self.cards = [Card(val,suit) for val in range(1,14) for suit in 'HDCS']
-        type(self)._rng.shuffle(self.cards)
+    def __init__(self, rng: np.random.Generator, cards: list[Card] = None) -> None:
+        self.rng = rng
+        if cards is None:
+            self.cards = [Card(val,suit) for val in range(1,14) for suit in 'HDCS']
+            self.rng.shuffle(self.cards)
+        else:
+            self.cards = cards
+            print('WARNING! Deck initialized with custom cards, not shuffled')
     
     def __str__(self) -> str:
         return str([str(card) for card in self.cards])

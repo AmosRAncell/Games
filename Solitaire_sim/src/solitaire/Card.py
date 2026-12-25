@@ -15,3 +15,8 @@ class Card:
     
     def __str__(self) -> str:
         return f'{self.val}{self.suit}'
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Card):
+            return NotImplemented
+        return self.val == other.val and self.suit == other.suit

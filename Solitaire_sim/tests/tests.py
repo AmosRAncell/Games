@@ -35,15 +35,29 @@ def test_card():
 # Test the Deck class
 def test_deck():
     # Test deck initialization
-    deck = Deck()
+    deck = Deck(np.random.default_rng(1))
     assert len(deck) == 52
     assert isinstance(deck.cards, list)
     
     # Test deck shuffle
     deck_str_before = str(deck)
-    deck = Deck()  # New deck should be shuffled again
+    deck = Deck(np.random.default_rng(2))  # New deck should be shuffled again
     deck_str_after = str(deck)
     assert deck_str_before != deck_str_after  # Check that the decks are shuffled
+
+    deck_also_seed_1 = Deck(np.random.default_rng(1))
+    assert deck_str_before == str(deck_also_seed_1)  # Same seed should produce same shuffle
+
+    deck = Deck(np.random.default_rng(1), cards=[Card(1,'H'), Card(1,'D'), Card(1,'C'), Card(1,'S'), Card(2,'H'), Card(2,'D'), Card(2,'C'), Card(2,'S'), Card(3,'H'), Card(3,'D'), Card(3,'C'), Card(3,'S'), Card(4,'H'), Card(4,'D'), Card(4,'C'), Card(4,'S'), Card(5,'H'), Card(5,'D'), Card(5,'C'), Card(5,'S'), Card(6,'H'), Card(6,'D'), Card(6,'C'), Card(6,'S'), Card(7,'H'), Card(7,'D'), Card(7,'C'), Card(7,'S'), Card(8,'H'), Card(8,'D'), Card(8,'C'), Card(8,'S'), Card(9,'H'), Card(9,'D'), Card(9,'C'), Card(9,'S'), Card(10,'H'), Card(10,'D'), Card(10,'C'), Card(10,'S'), Card(11,'H'), Card(11,'D'), Card(11,'C'), Card(11,'S'), Card(12,'H'), Card(12,'D'), Card(12,'C'), Card(12,'S'), Card(13,'H'), Card(13,'D'), Card(13,'C'), Card(13,'S')])
+    drawn_cards = deck.draw(1)
+    assert len(drawn_cards) == 1
+    assert len(deck) == 51
+    assert drawn_cards[0].val == 1 and drawn_cards[0].suit == 'H'
+
+    drawn_cards = deck.draw(5)
+    assert len(drawn_cards) == 5
+    assert len(deck) == 46
+    assert 
     
     # Test draw method
     drawn_cards = deck.draw(5)
