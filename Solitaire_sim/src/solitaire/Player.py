@@ -1,4 +1,11 @@
-from solitaire import Card, Deck, Pile, BoardPile, simpleStrat
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from solitaire.Card import Card
+    from solitaire.Piles import AcePile
+
+from solitaire.Deck import Deck
+from solitaire.Piles import BoardPile
+from solitaire.Strategy import simpleStrat
 
 
 class Player:
@@ -36,7 +43,7 @@ class Player:
                     moves.append({'source':card,'target':pile,'moverFunc':self.move_handToPile})
         return moves
 
-    def possibleMoves_pileToAces(self,acePiles: list[Pile]) -> list[dict]:
+    def possibleMoves_pileToAces(self,acePiles: list[AcePile]) -> list[dict]:
         moves = []
         for pile in self.board:
             for acePile in acePiles:
@@ -44,7 +51,7 @@ class Player:
                     moves.append({'source':pile,'target':acePile,'moverFunc':self.move_pileToAces})
         return moves
 
-    def possibleMoves_handToAces(self,acePiles: list[Pile]) -> list[dict]:
+    def possibleMoves_handToAces(self,acePiles: list[AcePile]) -> list[dict]:
         moves = []
         for card in self.hand[2::3]:
             for acePile in acePiles:
@@ -52,7 +59,7 @@ class Player:
                     moves.append({'source':card,'target':acePile,'moverFunc':self.move_handToAces})
         return moves
 
-    def possibleMoves(self,acePiles: list[Pile]) -> dict[str,list[dict]]:
+    def possibleMoves(self,acePiles: list[AcePile]) -> dict[str,list[dict]]:
         return {
             'p2p':self.possibleMoves_pileToPile(),
             'h2p':self.possibleMoves_handToPile(),
@@ -60,33 +67,33 @@ class Player:
             'h2a':self.possibleMoves_handToAces(acePiles)
         }
 
-    def showPossibleMoves(self,acePiles: list[Pile]) -> None:
+    def showPossibleMoves(self,acePiles: list[AcePile]) -> None:
         print('Possible Moves:')
         for moveType,moves in self.possibleMoves(acePiles).items():
             print(moveType)
             for move in moves:
-                sourceToShow = move['source'].head() if isinstance(move['source'],Pile) else move['source'] 
+                sourceToShow = move['source'].head() if isinstance(move['source'],BoardPile) else move['source'] 
                 print('source',sourceToShow,'target',move['target'])
 
     # assert: target.canAdd(source.head()) before running this!
-    def move_pileToPile(self,source: Pile,target: Pile) -> None:
+    def move_pileToPile(self,source: BoardPile, target: BoardPile) -> None:
         while len(source.showing) > 0:
             target.add(source.showing.pop(0))
         if not source.empty():
             source.add(source.hidden.pop(0))
 
     # assert target.canAdd(source) before running this!
-    def move_handToPile(self,source: Card,target: Pile) -> None:
+    def move_handToPile(self,source: Card,target: BoardPile) -> None:
         target.add(source)
         self.hand.remove(source)
 
     # assert target.canAdd(source.showing.head()) before running this!
-    def move_pileToAces(self,source: Pile,target: Pile) -> None:
+    def move_pileToAces(self,source: BoardPile,target: AcePile) -> None:
         target.add(source.showing.pop(0))
         if len(source.showing) == 0 and len(source.hidden) != 0:
             source.add(source.hidden.pop(0))
 
     # assert target.canAdd(source) before running this!
-    def move_handToAces(self,source: Card,target: Pile) -> None:
+    def move_handToAces(self,source: Card,target: AcePile) -> None:
         target.add(source)
         self.hand.remove(source)

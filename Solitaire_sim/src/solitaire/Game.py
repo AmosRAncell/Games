@@ -1,4 +1,5 @@
-from solitaire import Player, AcePile
+from solitaire.Player import Player
+from solitaire.Piles import AcePile
 
 class Game:
     

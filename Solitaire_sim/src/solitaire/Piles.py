@@ -1,4 +1,7 @@
-from solitaire import Card, Player
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from solitaire.Card import Card
+    from solitaire.Player import Player
 
 class Pile:
     

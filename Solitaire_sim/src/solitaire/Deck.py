@@ -1,5 +1,5 @@
 import numpy as np
-from solitaire import Card
+from solitaire.Card import Card
 
 class Deck:
     
