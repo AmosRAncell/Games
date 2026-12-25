@@ -31,6 +31,8 @@ class Player:
             for p2 in self.board:
                 if p1 == p2 or p1.empty():
                     continue
+                if p1.head().val == 13 and len(p1.hidden) == 0 and p2.empty():
+                    continue # avoid infinite loop of moving kings back and forth between empty piles
                 if p2.canAdd(p1.head(),self):
                     moves.append({'source':p1,'target':p2,'moverFunc':self.move_pileToPile})
         return moves
@@ -72,7 +74,12 @@ class Player:
         for moveType,moves in self.possibleMoves(acePiles).items():
             print(moveType)
             for move in moves:
-                sourceToShow = move['source'].tail() if isinstance(move['source'],BoardPile) else move['source'] 
+                if moveType == 'p2p':
+                    sourceToShow = move['source'].head()
+                elif moveType == 'p2a':
+                    sourceToShow = move['source'].tail()
+                else :
+                    sourceToShow = move['source']
                 print('source',sourceToShow,'target',move['target'])
 
     # assert: target.canAdd(source.head()) before running this!
