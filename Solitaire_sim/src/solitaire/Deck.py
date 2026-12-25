@@ -1,4 +1,6 @@
 import numpy as np
+from solitaire import Card
+
 class Deck:
     
     _rng = np.random.default_rng(1)
