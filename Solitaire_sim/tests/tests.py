@@ -1,0 +1,181 @@
+from solitaire import Card, Deck, BoardPile, AcePile, Player, Game
+import numpy as np
+
+# Test the Card class
+def test_card():
+    # Test valid card creation
+    card = Card(5, 'H')
+    assert card.val == 5
+    assert card.suit == 'H'
+    assert card.color == 'Red'
+    assert str(card) == '5H'
+    
+    card = Card(13, 'S')
+    assert card.val == 13
+    assert card.suit == 'S'
+    assert card.color == 'Black'
+    assert str(card) == '13S'
+    
+    # Test invalid card creation
+    try:
+        Card(0, 'H')
+    except ValueError:
+        print("ValueError caught as expected for invalid value")
+    
+    try:
+        Card(14, 'H')
+    except ValueError:
+        print("ValueError caught as expected for invalid value")
+    
+    try:
+        Card(5, 'X')
+    except ValueError:
+        print("ValueError caught as expected for invalid suit")
+
+# Test the Deck class
+def test_deck():
+    # Test deck initialization
+    deck = Deck()
+    assert len(deck) == 52
+    assert isinstance(deck.cards, list)
+    
+    # Test deck shuffle
+    deck_str_before = str(deck)
+    deck = Deck()  # New deck should be shuffled again
+    deck_str_after = str(deck)
+    assert deck_str_before != deck_str_after  # Check that the decks are shuffled
+    
+    # Test draw method
+    drawn_cards = deck.draw(5)
+    assert len(drawn_cards) == 5
+    assert len(deck) == 47  # 52 - 5 = 47
+    
+    # Test draw more cards than available
+    drawn_cards = deck.draw(48)
+    assert len(drawn_cards) == 47  # Only 47 cards were left
+    assert len(deck) == 0
+    
+    # Test warning when trying to draw from empty deck
+    drawn_cards = deck.draw(1)
+    assert len(drawn_cards) == 0
+
+def testBoardPileAdding():
+    player = Player()
+    while player.allKingsOut:
+        player = Player()
+    
+    # Test standard add scenarios
+    pile = BoardPile([Card(5,'H'),Card(4,'C'),Card(3,'D')])
+    assert pile.canAdd(Card(4,'S'),player) == True
+    assert pile.canAdd(Card(4,'H'),player) == False
+    pile.add(Card(4,'S'))
+    assert pile.canAdd(Card(3,'H'),player) == True
+    assert pile.canAdd(Card(4,'S'),player) == False
+
+    # Test adding to empty Board pile
+    pile = BoardPile([])
+    assert pile.canAdd(Card(13,'D'),player) == True
+    assert pile.canAdd(Card(12,'D'),player) == False
+    player.allKingsOut = True
+    assert pile.canAdd(Card(12,'D'),player) == True
+
+def testAcePileAdding():
+    pile = AcePile([])
+    assert pile.canAdd(Card(1,'H')) == True
+    assert pile.canAdd(Card(2,'H')) == False
+    pile.add(Card(1,'H'))
+    assert pile.canAdd(Card(2,'H')) == True
+    assert pile.canAdd(Card(2,'D')) == False
+    pile.add(Card(2,'H'))
+    assert pile.canAdd(Card(3,'H')) == True
+    assert pile.canAdd(Card(3,'D')) == False
+    pile = AcePile([Card(4,'C'),Card(3,'C')])
+    assert pile.canAdd(Card(5,'C')) == True
+    assert pile.canAdd(Card(5,'S')) == False
+                                     
+
+def testBoardPileAddingInteractive():
+    d = Deck()
+    print(d)
+    print('---')
+    
+    p = BoardPile(d.cards[:5])
+    print(p)
+    
+    while True:
+        c = input('Card: ')
+        val = c[:-1]
+        suit = c[-1]
+        if c == 'break':
+            break
+        try :
+            val = int(val)
+        except ValueError:
+            print(f'enter a valid number! val = {val}')
+        print(p.add(Card(val,suit)))
+        print(p)
+        print('-----')
+
+def testAcePileAddingInteractive():
+    p = AcePile()
+    print(p)
+    
+    while True:
+        c = input('Card: ')
+        val = c[:-1]
+        suit = c[-1]
+        if c == 'break':
+            break
+        try :
+            val = int(val)
+        except ValueError:
+            print(f'enter a valid number! val = {val}')
+        print(p.add(Card(val,suit)))
+        print(p)
+        print('-----')
+
+
+def testPossibleMoves():
+    def showMoves(moves):
+        print('Possible Moves:')
+        for move in moves:
+            print('card',move['card'],'target',move['target'])
+    
+    while True:
+        x = input()
+        if x != '':
+            break
+        g = Game(1)
+        # g.acePiles[0].add(Card(1,'H'))
+        # g.acePiles[1].add(Card(1,'D'))
+        # g.acePiles[1].add(Card(2,'D'))
+        # g.acePiles[2].add(Card(1,'C'))
+        # g.acePiles[2].add(Card(2,'C'))
+        # g.acePiles[2].add(Card(3,'C'))
+        # g.acePiles[3].add(Card(1,'S'))
+        g.show()    
+        # showMoves(g.players[0].possibleMoves_pileToPile())
+        # showMoves(g.players[0].possibleMoves_handToPile())
+        # showMoves(g.players[0].possibleMoves_pileToAces(g.acePiles))
+        # showMoves(g.players[0].possibleMoves_handToAces(g.acePiles))
+
+
+print("Testing Card")
+test_card()
+print("All card tests passed.")
+print('-'*20)
+
+print("Testing Deck")
+test_deck()
+print("All deck tests passed.")
+print('-'*20)
+
+print("Testing BoardPile")
+testBoardPileAdding()
+print("All board pile tests passed.")
+print('-'*20)
+
+print("Testing AcePile")
+testAcePileAdding()
+print("All ace pile tests passed.")
+print('-'*20)
