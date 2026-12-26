@@ -48,9 +48,12 @@ class Player:
     def possibleMoves_pileToAces(self,acePiles: list[AcePile]) -> list[dict]:
         moves = []
         for pile in self.board:
+            if pile.empty():
+                continue
             for acePile in acePiles:
-                if not pile.empty() and acePile.canAdd(pile.tail()):
+                if acePile.canAdd(pile.tail()):
                     moves.append({'source':pile,'target':acePile,'moverFunc':self.move_pileToAces})
+                    break # each card can be added to exactly one ace pile, so once you find one, you don't need to search the other ace piles. Technically, 1 can be added to any empty ace pile, but the results are identical so you can still just pick the first you find
         return moves
 
     def possibleMoves_handToAces(self,acePiles: list[AcePile]) -> list[dict]:
@@ -59,6 +62,7 @@ class Player:
             for acePile in acePiles:
                 if acePile.canAdd(card):
                     moves.append({'source':card,'target':acePile,'moverFunc':self.move_handToAces})
+                    break # each card can be added to exactly one ace pile, so once you find one, you don't need to search the other ace piles. Technically, 1 can be added to any empty ace pile, but the results are identical so you can still just pick the first you find
         return moves
 
     def possibleMoves(self,acePiles: list[AcePile]) -> dict[str,list[dict]]:
