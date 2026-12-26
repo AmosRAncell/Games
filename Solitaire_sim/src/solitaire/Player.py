@@ -31,8 +31,8 @@ class Player:
             for p2 in self.board:
                 if p1 == p2 or p1.empty():
                     continue
-                if p1.head().val == 13 and len(p1.hidden) == 0 and p2.empty():
-                    continue # avoid infinite loop of moving kings back and forth between empty piles
+                if len(p1.hidden) == 0 and p2.empty():
+                    continue # avoid infinite loop of moving piles back and forth between empty piles
                 if p2.canAdd(p1.head(),self):
                     moves.append({'source':p1,'target':p2,'moverFunc':self.move_pileToPile})
         return moves
