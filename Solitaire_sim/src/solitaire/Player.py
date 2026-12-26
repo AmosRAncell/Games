@@ -46,13 +46,11 @@ class Player:
         return moves
 
     def possibleMoves_pileToAces(self,acePiles: list[AcePile]) -> list[dict]:
-        print('-- insite possibleMoves_pileToAces ---')
         moves = []
         for pile in self.board:
             if pile.empty():
                 continue
             for acePile in acePiles:
-                print('\t',pile.tail(),"_" if acePile.empty() else acePile.tail())
                 if acePile.canAdd(pile.tail()):
                     moves.append({'source':pile,'target':acePile,'moverFunc':self.move_pileToAces})
                     break # each card can be added to exactly one ace pile, so once you find one, you don't need to search the other ace piles. Technically, 1 can be added to any empty ace pile, but the results are identical so you can still just pick the first you find
