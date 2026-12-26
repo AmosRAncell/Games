@@ -41,6 +41,7 @@ class Game:
         while test == '' and not self.finished:
             if verbose:
                 test = input('')
+                print(f'===== Moves Made: {self.numMovesMade} =====')
                 self.show()
                 p.showPossibleMoves(self.acePiles)
             move = p.strat(p.possibleMoves(self.acePiles))
